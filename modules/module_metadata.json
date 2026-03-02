@@ -1,0 +1,766 @@
+{
+  "$schema": "../config/schema.json",
+  "version": "1.0.0",
+  "modules": {
+    "sensors/mpu6050": {
+      "name": "MPU6050",
+      "description": "InvenSense MPU6050 6轴IMU传感器 (3轴加速度计 + 3轴陀螺仪)",
+      "category": "sensor",
+      "manufacturer": "InvenSense",
+      "datasheet": "https://www.invensense.com/products/motion-tracking/6-axis/mpu-6050/",
+      "interfaces": ["i2c"],
+      "default_bus": "i2c",
+      "default_address": 104,
+      "pins": [
+        {
+          "name": "vdd",
+          "type": "power",
+          "voltage": "3.3",
+          "required": true
+        },
+        {
+          "name": "gnd",
+          "type": "ground",
+          "required": true
+        },
+        {
+          "name": "scl",
+          "type": "i2c_scl",
+          "required": true
+        },
+        {
+          "name": "sda",
+          "type": "i2c_sda",
+          "required": true
+        },
+        {
+          "name": "int",
+          "type": "gpio_input",
+          "required": false,
+          "description": "中断引脚，用于数据就绪、运动检测等"
+        },
+        {
+          "name": "ado",
+          "type": "gpio_input",
+          "required": false,
+          "description": "I2C地址选择引脚 (Low: 0x68, High: 0x69)"
+        }
+      ],
+      "config_params": {
+        "accel_range": {
+          "type": "enum",
+          "options": ["2g", "4g", "8g", "16g"],
+          "default": "2g",
+          "description": "加速度计量程"
+        },
+        "gyro_range": {
+          "type": "enum",
+          "options": ["250dps", "500dps", "1000dps", "2000dps"],
+          "default": "250dps",
+          "description": "陀螺仪量程"
+        },
+        "sample_rate": {
+          "type": "integer",
+          "min": 1,
+          "max": 1000,
+          "default": 100,
+          "unit": "Hz",
+          "description": "采样率"
+        },
+        "enable_dlpf": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用数字低通滤波器"
+        }
+      },
+      "driver": {
+        "include": "mpu6050.h",
+        "init": "mpu6050_init",
+        "read_accel": "mpu6050_read_accel",
+        "read_gyro": "mpu6050_read_gyro",
+        "read_temp": "mpu6050_read_temp"
+      }
+    },
+    "sensors/bme280": {
+      "name": "BME280",
+      "description": "Bosch BME280 温湿度气压传感器",
+      "category": "sensor",
+      "manufacturer": "Bosch",
+      "datasheet": "https://www.bosch-sensortec.com/products/environmental-sensors/humidity-sensors-bme280/",
+      "interfaces": ["i2c", "spi"],
+      "default_bus": "i2c",
+      "default_address": 119,
+      "pins": [
+        {
+          "name": "vdd",
+          "type": "power",
+          "voltage": "3.3",
+          "required": true
+        },
+        {
+          "name": "gnd",
+          "type": "ground",
+          "required": true
+        },
+        {
+          "name": "scl",
+          "type": "i2c_scl",
+          "bus": "i2c",
+          "required": false
+        },
+        {
+          "name": "sda",
+          "type": "i2c_sda",
+          "bus": "i2c",
+          "required": false
+        },
+        {
+          "name": "sck",
+          "type": "spi_sck",
+          "bus": "spi",
+          "required": false
+        },
+        {
+          "name": "sdi",
+          "type": "spi_mosi",
+          "bus": "spi",
+          "required": false
+        },
+        {
+          "name": "sdo",
+          "type": "spi_miso",
+          "bus": "spi",
+          "required": false
+        },
+        {
+          "name": "cs",
+          "type": "gpio_output",
+          "bus": "spi",
+          "required": false
+        },
+        {
+          "name": "sdo/addr",
+          "type": "gpio_input",
+          "required": false,
+          "description": "SPI模式下SDO，I2C模式下地址选择"
+        }
+      ],
+      "config_params": {
+        "temp_oversampling": {
+          "type": "enum",
+          "options": ["1x", "2x", "4x", "8x", "16x"],
+          "default": "1x",
+          "description": "温度过采样"
+        },
+        "pressure_oversampling": {
+          "type": "enum",
+          "options": ["1x", "2x", "4x", "8x", "16x"],
+          "default": "1x",
+          "description": "气压过采样"
+        },
+        "humidity_oversampling": {
+          "type": "enum",
+          "options": ["1x", "2x", "4x", "8x", "16x"],
+          "default": "1x",
+          "description": "湿度过采样"
+        },
+        "standby_time": {
+          "type": "enum",
+          "options": ["0.5ms", "10ms", "20ms", "62.5ms", "125ms", "250ms", "500ms", "1000ms"],
+          "default": "0.5ms",
+          "description": "待机时间"
+        },
+        "filter_coefficient": {
+          "type": "enum",
+          "options": ["off", "2", "4", "8", "16"],
+          "default": "off",
+          "description": "滤波器系数"
+        }
+      },
+      "driver": {
+        "include": "bme280.h",
+        "init": "bme280_init",
+        "read_temp": "bme280_read_temp",
+        "read_humidity": "bme280_read_humidity",
+        "read_pressure": "bme280_read_pressure"
+      }
+    },
+    "displays/ssd1306": {
+      "name": "SSD1306",
+      "description": "SSD1306 128x64 OLED显示屏控制器",
+      "category": "display",
+      "manufacturer": "Solomon Systech",
+      "datasheet": "https://www.solomon-systech.com/product/oled-display-drivers/ssd1306/",
+      "interfaces": ["i2c", "spi"],
+      "default_bus": "i2c",
+      "default_address": 60,
+      "pins": [
+        {
+          "name": "vdd",
+          "type": "power",
+          "voltage": "3.3",
+          "required": true
+        },
+        {
+          "name": "gnd",
+          "type": "ground",
+          "required": true
+        },
+        {
+          "name": "scl",
+          "type": "i2c_scl",
+          "bus": "i2c",
+          "required": false
+        },
+        {
+          "name": "sda",
+          "type": "i2c_sda",
+          "bus": "i2c",
+          "required": false
+        },
+        {
+          "name": "sck",
+          "type": "spi_sck",
+          "bus": "spi",
+          "required": false
+        },
+        {
+          "name": "sdi",
+          "type": "spi_mosi",
+          "bus": "spi",
+          "required": false
+        },
+        {
+          "name": "sdo",
+          "type": "spi_miso",
+          "bus": "spi",
+          "required": false
+        },
+        {
+          "name": "dc",
+          "type": "gpio_output",
+          "bus": "spi",
+          "required": false,
+          "description": "数据/命令选择引脚"
+        },
+        {
+          "name": "res",
+          "type": "gpio_output",
+          "required": false,
+          "description": "复位引脚"
+        },
+        {
+          "name": "cs",
+          "type": "gpio_output",
+          "bus": "spi",
+          "required": false,
+          "description": "片选引脚"
+        }
+      ],
+      "config_params": {
+        "width": {
+          "type": "integer",
+          "default": 128,
+          "description": "显示宽度"
+        },
+        "height": {
+          "type": "integer",
+          "default": 64,
+          "description": "显示高度"
+        },
+        "external_vcc": {
+          "type": "boolean",
+          "default": false,
+          "description": "使用外部VCC"
+        },
+        "flip": {
+          "type": "boolean",
+          "default": false,
+          "description": "垂直翻转显示"
+        },
+        "inverted": {
+          "type": "boolean",
+          "default": false,
+          "description": "反转显示颜色"
+        }
+      },
+      "driver": {
+        "include": "ssd1306.h",
+        "init": "ssd1306_init",
+        "clear": "ssd1306_clear",
+        "display": "ssd1306_display",
+        "draw_pixel": "ssd1306_draw_pixel",
+        "draw_line": "ssd1306_draw_line",
+        "draw_rect": "ssd1306_draw_rect",
+        "draw_text": "ssd1306_draw_text"
+      }
+    },
+    "displays/st7789": {
+      "name": "ST7789",
+      "description": "Sitronix ST7789 240x320 TFT彩色显示屏控制器",
+      "category": "display",
+      "manufacturer": "Sitronix",
+      "datasheet": "https://www.displayfuture.com/Display/datasheet/controller/ST7789.pdf",
+      "interfaces": ["spi"],
+      "default_bus": "spi",
+      "pins": [
+        {
+          "name": "vcc",
+          "type": "power",
+          "voltage": "3.3",
+          "required": true
+        },
+        {
+          "name": "gnd",
+          "type": "ground",
+          "required": true
+        },
+        {
+          "name": "sck",
+          "type": "spi_sck",
+          "required": true
+        },
+        {
+          "name": "sda",
+          "type": "spi_mosi",
+          "required": true
+        },
+        {
+          "name": "dc",
+          "type": "gpio_output",
+          "required": true,
+          "description": "数据/命令选择引脚"
+        },
+        {
+          "name": "res",
+          "type": "gpio_output",
+          "required": true,
+          "description": "复位引脚"
+        },
+        {
+          "name": "cs",
+          "type": "gpio_output",
+          "required": false,
+          "description": "片选引脚"
+        },
+        {
+          "name": "bl",
+          "type": "gpio_output",
+          "required": false,
+          "description": "背光控制"
+        }
+      ],
+      "config_params": {
+        "width": {
+          "type": "integer",
+          "default": 240,
+          "description": "显示宽度"
+        },
+        "height": {
+          "type": "integer",
+          "default": 320,
+          "description": "显示高度"
+        },
+        "rotation": {
+          "type": "enum",
+          "options": ["0", "90", "180", "270"],
+          "default": "0",
+          "unit": "deg",
+          "description": "屏幕旋转角度"
+        },
+        "color_mode": {
+          "type": "enum",
+          "options": ["rgb565", "rgb666"],
+          "default": "rgb565",
+          "description": "颜色模式"
+        }
+      },
+      "driver": {
+        "include": "st7789.h",
+        "init": "st7789_init",
+        "clear": "st7789_clear",
+        "draw_pixel": "st7789_draw_pixel",
+        "draw_line": "st7789_draw_line",
+        "draw_rect": "st7789_draw_rect",
+        "draw_bitmap": "st7789_draw_bitmap"
+      }
+    },
+    "communication/esp8266": {
+      "name": "ESP8266",
+      "description": "ESP8266 WiFi模块",
+      "category": "communication",
+      "manufacturer": "Espressif",
+      "datasheet": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf",
+      "interfaces": ["uart"],
+      "default_bus": "uart",
+      "pins": [
+        {
+          "name": "vcc",
+          "type": "power",
+          "voltage": "3.3",
+          "required": true
+        },
+        {
+          "name": "gnd",
+          "type": "ground",
+          "required": true
+        },
+        {
+          "name": "tx",
+          "type": "uart_rx",
+          "required": true
+        },
+        {
+          "name": "rx",
+          "type": "uart_tx",
+          "required": true
+        },
+        {
+          "name": "en",
+          "type": "gpio_output",
+          "required": false,
+          "description": "芯片使能引脚 (高电平有效)"
+        },
+        {
+          "name": "rst",
+          "type": "gpio_output",
+          "required": false,
+          "description": "复位引脚 (低电平有效)"
+        },
+        {
+          "name": "io0",
+          "type": "gpio_output",
+          "required": false,
+          "description": "GPIO0 (低电平进入下载模式)"
+        }
+      ],
+      "config_params": {
+        "baudrate": {
+          "type": "integer",
+          "default": 115200,
+          "unit": "bps",
+          "description": "波特率"
+        },
+        "ssid": {
+          "type": "string",
+          "description": "WiFi SSID"
+        },
+        "password": {
+          "type": "string",
+          "description": "WiFi密码"
+        },
+        "mode": {
+          "type": "enum",
+          "options": ["sta", "ap", "sta+ap"],
+          "default": "sta",
+          "description": "工作模式 (station, access point, 或两者)"
+        }
+      },
+      "driver": {
+        "include": "esp8266.h",
+        "init": "esp8266_init",
+        "connect_wifi": "esp8266_connect_wifi",
+        "disconnect": "esp8266_disconnect",
+        "send_http_request": "esp8266_send_http_request",
+        "send_tcp": "esp8266_send_tcp",
+        "get_ip": "esp8266_get_ip"
+      }
+    },
+    "communication/nrf24l01": {
+      "name": "nRF24L01+",
+      "description": "Nordic nRF24L01+ 2.4GHz无线收发模块",
+      "category": "communication",
+      "manufacturer": "Nordic",
+      "datasheet": "https://www.nordicsemi.com/products/nrf24l01",
+      "interfaces": ["spi"],
+      "default_bus": "spi",
+      "pins": [
+        {
+          "name": "vcc",
+          "type": "power",
+          "voltage": "3.3",
+          "required": true
+        },
+        {
+          "name": "gnd",
+          "type": "ground",
+          "required": true
+        },
+        {
+          "name": "sck",
+          "type": "spi_sck",
+          "required": true
+        },
+        {
+          "name": "mosi",
+          "type": "spi_mosi",
+          "required": true
+        },
+        {
+          "name": "miso",
+          "type": "spi_miso",
+          "required": true
+        },
+        {
+          "name": "csn",
+          "type": "gpio_output",
+          "required": true,
+          "description": "SPI片选"
+        },
+        {
+          "name": "ce",
+          "type": "gpio_output",
+          "required": true,
+          "description": "芯片使能"
+        },
+        {
+          "name": "irq",
+          "type": "gpio_input",
+          "required": false,
+          "description": "中断引脚"
+        }
+      ],
+      "config_params": {
+        "channel": {
+          "type": "integer",
+          "min": 0,
+          "max": 125,
+          "default": 76,
+          "description": "RF通道 (0-125)"
+        },
+        "data_rate": {
+          "type": "enum",
+          "options": ["250kbps", "1mbps", "2mbps"],
+          "default": "1mbps",
+          "description": "数据速率"
+        },
+        "power_level": {
+          "type": "enum",
+          "options": ["-18dBm", "-12dBm", "-6dBm", "0dBm"],
+          "default": "0dBm",
+          "description": "发射功率"
+        },
+        "crc_length": {
+          "type": "enum",
+          "options": ["none", "8bit", "16bit"],
+          "default": "16bit",
+          "description": "CRC长度"
+        },
+        "auto_retransmit_delay": {
+          "type": "integer",
+          "min": 250,
+          "max": 4000,
+          "default": 500,
+          "unit": "us",
+          "description": "自动重传延迟"
+        },
+        "auto_retransmit_count": {
+          "type": "integer",
+          "min": 0,
+          "max": 15,
+          "default": 3,
+          "description": "自动重传次数"
+        }
+      },
+      "driver": {
+        "include": "nrf24l01.h",
+        "init": "nrf24l01_init",
+        "set_mode": "nrf24l01_set_mode",
+        "send_packet": "nrf24l01_send_packet",
+        "read_packet": "nrf24l01_read_packet",
+        "available": "nrf24l01_available"
+      }
+    },
+    "output/led": {
+      "name": "LED",
+      "description": "通用LED指示灯",
+      "category": "output",
+      "interfaces": ["gpio", "pwm"],
+      "default_bus": "gpio",
+      "pins": [
+        {
+          "name": "anode",
+          "type": "gpio_output",
+          "required": true,
+          "description": "LED正极"
+        },
+        {
+          "name": "cathode",
+          "type": "ground",
+          "required": true,
+          "description": "LED负极 (接GND)"
+        }
+      ],
+      "config_params": {
+        "active_high": {
+          "type": "boolean",
+          "default": true,
+          "description": "高电平点亮"
+        },
+        "use_pwm": {
+          "type": "boolean",
+          "default": false,
+          "description": "使用PWM调光"
+        },
+        "pwm_frequency": {
+          "type": "integer",
+          "default": 1000,
+          "unit": "Hz",
+          "description": "PWM频率"
+        }
+      },
+      "driver": {
+        "include": "led.h",
+        "init": "led_init",
+        "on": "led_on",
+        "off": "led_off",
+        "toggle": "led_toggle",
+        "set_brightness": "led_set_brightness"
+      }
+    },
+    "output/relay": {
+      "name": "Relay",
+      "description": "继电器模块",
+      "category": "output",
+      "interfaces": ["gpio"],
+      "default_bus": "gpio",
+      "pins": [
+        {
+          "name": "vcc",
+          "type": "power",
+          "voltage": "5",
+          "required": true
+        },
+        {
+          "name": "gnd",
+          "type": "ground",
+          "required": true
+        },
+        {
+          "name": "in",
+          "type": "gpio_output",
+          "required": true,
+          "description": "控制输入"
+        }
+      ],
+      "config_params": {
+        "active_high": {
+          "type": "boolean",
+          "default": false,
+          "description": "高电平触发 (默认低电平触发)"
+        },
+        "initial_state": {
+          "type": "enum",
+          "options": ["on", "off"],
+          "default": "off",
+          "description": "初始状态"
+        }
+      },
+      "driver": {
+        "include": "relay.h",
+        "init": "relay_init",
+        "on": "relay_on",
+        "off": "relay_off",
+        "toggle": "relay_toggle",
+        "get_state": "relay_get_state"
+      }
+    },
+    "input/button": {
+      "name": "Button",
+      "description": "按键/开关输入",
+      "category": "input",
+      "interfaces": ["gpio"],
+      "default_bus": "gpio",
+      "pins": [
+        {
+          "name": "pin",
+          "type": "gpio_input",
+          "required": true,
+          "description": "按键引脚"
+        }
+      ],
+      "config_params": {
+        "pull": {
+          "type": "enum",
+          "options": ["up", "down", "none"],
+          "default": "up",
+          "description": "上拉/下拉电阻"
+        },
+        "active_low": {
+          "type": "boolean",
+          "default": true,
+          "description": "低电平按下"
+        },
+        "debounce_ms": {
+          "type": "integer",
+          "default": 50,
+          "unit": "ms",
+          "description": "消抖时间"
+        }
+      },
+      "driver": {
+        "include": "button.h",
+        "init": "button_init",
+        "is_pressed": "button_is_pressed",
+        "wait_for_press": "button_wait_for_press",
+        "register_callback": "button_register_callback"
+      }
+    },
+    "storage/sdcard": {
+      "name": "SD Card",
+      "description": "SD卡存储模块",
+      "category": "storage",
+      "interfaces": ["spi"],
+      "default_bus": "spi",
+      "pins": [
+        {
+          "name": "vcc",
+          "type": "power",
+          "voltage": "3.3",
+          "required": true
+        },
+        {
+          "name": "gnd",
+          "type": "ground",
+          "required": true
+        },
+        {
+          "name": "sck",
+          "type": "spi_sck",
+          "required": true
+        },
+        {
+          "name": "mosi",
+          "type": "spi_mosi",
+          "required": true
+        },
+        {
+          "name": "miso",
+          "type": "spi_miso",
+          "required": true
+        },
+        {
+          "name": "cs",
+          "type": "gpio_output",
+          "required": true,
+          "description": "片选引脚"
+        }
+      ],
+      "config_params": {
+        "spi_frequency": {
+          "type": "integer",
+          "default": 25000000,
+          "unit": "Hz",
+          "description": "SPI时钟频率"
+        }
+      },
+      "driver": {
+        "include": "sdcard.h",
+        "init": "sdcard_init",
+        "read_file": "sdcard_read_file",
+        "write_file": "sdcard_write_file",
+        "list_files": "sdcard_list_files"
+      }
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdacode.org/schemas/project.json",
+  "title": "PDACode Project Configuration Schema",
+  "description": "配置文件定义嵌入式项目的MCU、模块和连接关系",
+  "type": "object",
+  "required": ["version", "project_name", "mcu"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "配置文件版本",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "project_name": {
+      "type": "string",
+      "description": "项目名称",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "description": {
+      "type": "string",
+      "description": "项目描述",
+      "maxLength": 512
+    },
+    "mcu": {
+      "type": "object",
+      "description": "MCU配置",
+      "required": ["platform", "model"],
+      "properties": {
+        "platform": {
+          "type": "string",
+          "description": "MCU平台 (stm32, esp32, nrf52, linux)",
+          "enum": ["stm32", "esp32", "nrf52", "linux"]
+        },
+        "model": {
+          "type": "string",
+          "description": "MCU型号 (如 stm32f103c8t6, esp32-wroom-32)",
+          "minLength": 1
+        },
+        "clock_mhz": {
+          "type": "integer",
+          "description": "系统时钟频率 (MHz)",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "debug_interface": {
+          "type": "string",
+          "description": "调试接口",
+          "enum": ["swd", "jtag", "uart"],
+          "default": "swd"
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "description": "外设模块列表",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name", "bus", "pins"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "模块唯一标识符",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "模块类型 (如 sensors/mpu6050, displays/ssd1306)",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "模块显示名称",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "是否启用此模块",
+            "default": true
+          },
+          "bus": {
+            "type": "object",
+            "description": "总线配置",
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "总线类型",
+                "enum": ["i2c", "spi", "uart", "gpio"]
+              },
+              "instance": {
+                "type": "string",
+                "description": "总线实例 (如 i2c1, spi2)",
+                "pattern": "^[a-z]+\\d+$"
+              },
+              "address": {
+                "type": "integer",
+                "description": "设备地址 (I2C地址等)",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "baudrate": {
+                "type": "integer",
+                "description": "波特率 (UART)",
+                "minimum": 9600,
+                "maximum": 3000000
+              },
+              "frequency_hz": {
+                "type": "integer",
+                "description": "时钟频率 (SPI)",
+                "minimum": 100000,
+                "maximum": 50000000
+              },
+              "mode": {
+                "type": "integer",
+                "description": "SPI模式 (0-3)",
+                "minimum": 0,
+                "maximum": 3
+              }
+            }
+          },
+          "pins": {
+            "type": "object",
+            "description": "引脚映射",
+            "patternProperties": {
+              "^[a-z_][a-z0-9_]*$": {
+                "type": "string",
+                "description": "MCU引脚名称 (如 pa0, pb6, gpio5)",
+                "pattern": "^[a-z]+\\d+$"
+              }
+            },
+            "minProperties": 1
+          },
+          "config": {
+            "type": "object",
+            "description": "模块特定配置",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "description": "模块间连接关系",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from": {
+            "type": "object",
+            "description": "连接起点",
+            "required": ["module", "pin"],
+            "properties": {
+              "module": {
+                "type": "string",
+                "description": "起点模块ID或'mcu'"
+              },
+              "pin": {
+                "type": "string",
+                "description": "起点引脚名称"
+              }
+            }
+          },
+          "to": {
+            "type": "object",
+            "description": "连接终点",
+            "required": ["module", "pin"],
+            "properties": {
+              "module": {
+                "type": "string",
+                "description": "终点模块ID"
+              },
+              "pin": {
+                "type": "string",
+                "description": "终点引脚名称"
+              }
+            }
+          },
+          "wire_color": {
+            "type": "string",
+            "description": "连线颜色 (用于可视化)",
+            "default": "#000000"
+          }
+        }
+      }
+    },
+    "generator": {
+      "type": "object",
+      "description": "代码生成器配置",
+      "properties": {
+        "output_dir": {
+          "type": "string",
+          "description": "输出目录",
+          "default": "./output"
+        },
+        "include_comments": {
+          "type": "boolean",
+          "description": "是否包含注释",
+          "default": true
+        },
+        "use_assert": {
+          "type": "boolean",
+          "description": "是否使用断言",
+          "default": false
+        },
+        "enable_debug": {
+          "type": "boolean",
+          "description": "是否启用调试输出",
+          "default": false
+        },
+        "template": {
+          "type": "string",
+          "description": "使用的模板",
+          "default": "default"
+        }
+      }
+    }
+  }
+}

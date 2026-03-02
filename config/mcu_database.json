@@ -1,0 +1,430 @@
+{
+  "$schema": "../config/schema.json",
+  "version": "1.0.0",
+  "mcus": {
+    "stm32/stm32f103c8t6": {
+      "name": "STM32F103C8T6",
+      "platform": "stm32",
+      "package": "LQFP48",
+      "flash_kb": 64,
+      "ram_kb": 20,
+      "clock_mhz_max": 72,
+      "pinout": {
+        "gpio": {
+          "analog": ["pa0", "pa1", "pa2", "pa3", "pa4", "pa5", "pa6", "pa7", "pb0", "pb1"],
+          "digital": ["pa8", "pa9", "pa10", "pa11", "pa12", "pa15", "pb3", "pb4", "pb5", "pb6", "pb7", "pb8", "pb9", "pb10", "pb11", "pb12", "pb13", "pb14", "pb15", "pc13", "pc14", "pc15"]
+        },
+        "i2c": [
+          {
+            "instance": "i2c1",
+            "scl_pins": ["pb6", "pb8"],
+            "sda_pins": ["pb7", "pb9"],
+            "max_frequency_hz": 400000
+          },
+          {
+            "instance": "i2c2",
+            "scl_pins": ["pb10"],
+            "sda_pins": ["pb11"],
+            "max_frequency_hz": 400000
+          }
+        ],
+        "spi": [
+          {
+            "instance": "spi1",
+            "sck_pins": ["pa5"],
+            "miso_pins": ["pa6"],
+            "mosi_pins": ["pa7"],
+            "cs_pins": ["pa4", "pb0", "pb1", "pa15"],
+            "max_frequency_hz": 18000000
+          },
+          {
+            "instance": "spi2",
+            "sck_pins": ["pb13"],
+            "miso_pins": ["pb14"],
+            "mosi_pins": ["pb15"],
+            "cs_pins": ["pb12"],
+            "max_frequency_hz": 18000000
+          }
+        ],
+        "uart": [
+          {
+            "instance": "usart1",
+            "tx_pins": ["pa9", "pb6"],
+            "rx_pins": ["pa10", "pb7"],
+            "cts_pins": ["pa11"],
+            "rts_pins": ["pa12"],
+            "max_baudrate": 4500000
+          },
+          {
+            "instance": "usart2",
+            "tx_pins": ["pa2"],
+            "rx_pins": ["pa3"],
+            "cts_pins": ["pa0"],
+            "rts_pins": ["pa1"],
+            "max_baudrate": 4500000
+          },
+          {
+            "instance": "usart3",
+            "tx_pins": ["pb10", "pc10"],
+            "rx_pins": ["pb11", "pc11"],
+            "cts_pins": ["pb13", "pb13"],
+            "rts_pins": ["pb14", "pb14"],
+            "max_baudrate": 4500000
+          }
+        ],
+        "timers": [
+          {
+            "instance": "tim1",
+            "channels": [1, 2, 3, 4],
+            "pwm_pins": ["pa8", "pa9", "pa10", "pa11"]
+          },
+          {
+            "instance": "tim2",
+            "channels": [1, 2, 3, 4],
+            "pwm_pins": ["pa0", "pa1", "pa2", "pa3"]
+          },
+          {
+            "instance": "tim3",
+            "channels": [1, 2, 3, 4],
+            "pwm_pins": ["pa6", "pa7", "pb0", "pb1"]
+          }
+        ],
+        "adc": [
+          {
+            "instance": "adc1",
+            "channels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "pins": ["pa0", "pa1", "pa2", "pa3", "pa4", "pa5", "pa6", "pa7", "pb0", "pb1"],
+            "resolution": 12
+          }
+        ]
+      },
+      "power": {
+        "voltage_v": "3.3",
+        "current_ma_max": 150
+      }
+    },
+    "stm32/stm32f407vet6": {
+      "name": "STM32F407VET6",
+      "platform": "stm32",
+      "package": "LQFP100",
+      "flash_kb": 512,
+      "ram_kb": 192,
+      "clock_mhz_max": 168,
+      "pinout": {
+        "gpio": {
+          "analog": ["pa0", "pa1", "pa2", "pa3", "pa4", "pa5", "pa6", "pa7", "pb0", "pb1", "pc0", "pc1", "pc2", "pc3", "pc4", "pc5"],
+          "digital": ["pa8", "pa9", "pa10", "pa11", "pa12", "pa13", "pa14", "pa15", "pb2", "pb3", "pb4", "pb5", "pb6", "pb7", "pb8", "pb9", "pb10", "pb11", "pb12", "pb13", "pb14", "pb15", "pc6", "pc7", "pc8", "pc9", "pc10", "pc11", "pc12", "pc13", "pc14", "pc15", "pd0", "pd1", "pd2", "pd3", "pd4", "pd5", "pd6", "pd7", "pd8", "pd9", "pd10", "pd11", "pd12", "pd13", "pd14", "pd15", "pe0", "pe1", "pe2", "pe3", "pe4", "pe5", "pe6", "pe7", "pe8", "pe9", "pe10", "pe11", "pe12", "pe13", "pe14", "pe15", "pf0", "pf1", "pf2", "pf3", "pf4", "pf5", "pf6", "pf7", "pf8", "pf9", "pf10", "pf11", "pf12", "pf13", "pf14", "pf15", "pg0", "pg1", "pg2", "pg3", "pg4", "pg5", "pg6", "pg7", "pg8", "pg9", "pg10", "pg11", "pg12", "pg13", "pg14", "pg15"]
+        },
+        "i2c": [
+          {
+            "instance": "i2c1",
+            "scl_pins": ["pb6", "pb8"],
+            "sda_pins": ["pb7", "pb9"],
+            "max_frequency_hz": 400000
+          },
+          {
+            "instance": "i2c2",
+            "scl_pins": ["pb10"],
+            "sda_pins": ["pb11"],
+            "max_frequency_hz": 400000
+          },
+          {
+            "instance": "i2c3",
+            "scl_pins": ["pa8"],
+            "sda_pins": ["pc9"],
+            "max_frequency_hz": 400000
+          }
+        ],
+        "spi": [
+          {
+            "instance": "spi1",
+            "sck_pins": ["pa5", "pb3"],
+            "miso_pins": ["pa6", "pb4"],
+            "mosi_pins": ["pa7", "pb5"],
+            "cs_pins": ["pa4", "pa15", "pb0", "pb1", "pb12"],
+            "max_frequency_hz": 42000000
+          },
+          {
+            "instance": "spi2",
+            "sck_pins": ["pb13", "pb10", "pd3"],
+            "miso_pins": ["pb14", "pc2", "pc3"],
+            "mosi_pins": ["pb15", "pc3", "pc2"],
+            "cs_pins": ["pb12", "pb9", "pd4"],
+            "max_frequency_hz": 42000000
+          },
+          {
+            "instance": "spi3",
+            "sck_pins": ["pc10", "pb3"],
+            "miso_pins": ["pc11", "pb4"],
+            "mosi_pins": ["pc12", "pb5"],
+            "cs_pins": ["pa4", "pa15"],
+            "max_frequency_hz": 42000000
+          }
+        ],
+        "uart": [
+          {
+            "instance": "usart1",
+            "tx_pins": ["pa9", "pb6"],
+            "rx_pins": ["pa10", "pb7"],
+            "max_baudrate": 10500000
+          },
+          {
+            "instance": "usart2",
+            "tx_pins": ["pa2"],
+            "rx_pins": ["pa3"],
+            "max_baudrate": 10500000
+          },
+          {
+            "instance": "usart3",
+            "tx_pins": ["pb10", "pc10", "pd8"],
+            "rx_pins": ["pb11", "pc11", "pd9"],
+            "max_baudrate": 10500000
+          },
+          {
+            "instance": "uart4",
+            "tx_pins": ["pa0", "pc10"],
+            "rx_pins": ["pa1", "pc11"],
+            "max_baudrate": 10500000
+          },
+          {
+            "instance": "uart5",
+            "tx_pins": ["pc12"],
+            "rx_pins": ["pd2"],
+            "max_baudrate": 10500000
+          },
+          {
+            "instance": "usart6",
+            "tx_pins": ["pc6", "pg14"],
+            "rx_pins": ["pc7", "pg9"],
+            "max_baudrate": 10500000
+          }
+        ],
+        "timers": [
+          {
+            "instance": "tim1",
+            "channels": [1, 2, 3, 4],
+            "pwm_pins": ["pa8", "pa9", "pa10", "pa11", "pe8", "pe9", "pe10", "pe11", "pe12", "pe13", "pe14", "pe15"]
+          },
+          {
+            "instance": "tim2",
+            "channels": [1, 2, 3, 4],
+            "pwm_pins": ["pa0", "pa1", "pa2", "pa3", "pa5", "pa15", "pb3", "pb10", "pb11"]
+          },
+          {
+            "instance": "tim3",
+            "channels": [1, 2, 3, 4],
+            "pwm_pins": ["pa6", "pa7", "pb0", "pb1", "pb4", "pb5", "pc6", "pc7", "pc8", "pc9"]
+          },
+          {
+            "instance": "tim4",
+            "channels": [1, 2, 3, 4],
+            "pwm_pins": ["pb6", "pb7", "pb8", "pb9", "pd12", "pd13", "pd14", "pd15"]
+          },
+          {
+            "instance": "tim5",
+            "channels": [1, 2, 3, 4],
+            "pwm_pins": ["pa0", "pa1", "pa2", "pa3", "ph10", "ph11", "ph12", "ph13"]
+          }
+        ],
+        "adc": [
+          {
+            "instance": "adc1",
+            "channels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+            "pins": ["pa0", "pa1", "pa2", "pa3", "pa4", "pa5", "pa6", "pa7", "pb0", "pb1", "pc0", "pc1", "pc2", "pc3", "pc4", "pc5"],
+            "resolution": 12
+          },
+          {
+            "instance": "adc2",
+            "channels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+            "pins": ["pa0", "pa1", "pa2", "pa3", "pa4", "pa5", "pa6", "pa7", "pb0", "pb1", "pc0", "pc1", "pc2", "pc3", "pc4", "pc5"],
+            "resolution": 12
+          },
+          {
+            "instance": "adc3",
+            "channels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+            "pins": ["pa0", "pa1", "pa2", "pa3", "pf6", "pf7", "pf8", "pf9", "pf10", "pc0", "pc1", "pc2", "pc3", "pc4", "pc5"],
+            "resolution": 12
+          }
+        ]
+      },
+      "power": {
+        "voltage_v": "3.3",
+        "current_ma_max": 250
+      }
+    },
+    "esp32/esp32-devkitc": {
+      "name": "ESP32-DevKitC",
+      "platform": "esp32",
+      "package": "ESP32-WROOM-32",
+      "flash_mb": 4,
+      "ram_kb": 520,
+      "clock_mhz_max": 240,
+      "pinout": {
+        "gpio": {
+          "analog": ["gpio0", "gpio2", "gpio4", "gpio12", "gpio13", "gpio14", "gpio15", "gpio25", "gpio26", "gpio27", "gpio32", "gpio33", "gpio34", "gpio35", "gpio36", "gpio39"],
+          "digital": ["gpio0", "gpio1", "gpio2", "gpio3", "gpio4", "gpio5", "gpio12", "gpio13", "gpio14", "gpio15", "gpio16", "gpio17", "gpio18", "gpio19", "gpio21", "gpio22", "gpio23", "gpio25", "gpio26", "gpio27", "gpio32", "gpio33"]
+        },
+        "i2c": [
+          {
+            "instance": "i2c0",
+            "scl_pins": ["gpio22", "gpio14", "gpio18", "gpio25"],
+            "sda_pins": ["gpio21", "gpio15", "gpio23", "gpio26"],
+            "max_frequency_hz": 400000
+          },
+          {
+            "instance": "i2c1",
+            "scl_pins": ["gpio8", "gpio16"],
+            "sda_pins": ["gpio9", "gpio17"],
+            "max_frequency_hz": 400000
+          }
+        ],
+        "spi": [
+          {
+            "instance": "spi2",
+            "sck_pins": ["gpio14", "gpio18"],
+            "miso_pins": ["gpio12", "gpio19"],
+            "mosi_pins": ["gpio13", "gpio23"],
+            "cs_pins": ["gpio15", "gpio5", "gpio4"],
+            "max_frequency_hz": 80000000
+          },
+          {
+            "instance": "spi3",
+            "sck_pins": ["gpio18"],
+            "miso_pins": ["gpio19"],
+            "mosi_pins": ["gpio23"],
+            "cs_pins": ["gpio5"],
+            "max_frequency_hz": 80000000
+          }
+        ],
+        "uart": [
+          {
+            "instance": "uart0",
+            "tx_pins": ["gpio1"],
+            "rx_pins": ["gpio3"],
+            "max_baudrate": 5000000
+          },
+          {
+            "instance": "uart1",
+            "tx_pins": ["gpio10"],
+            "rx_pins": ["gpio9"],
+            "max_baudrate": 5000000
+          },
+          {
+            "instance": "uart2",
+            "tx_pins": ["gpio17"],
+            "rx_pins": ["gpio16"],
+            "max_baudrate": 5000000
+          }
+        ],
+        "timers": [
+          {
+            "instance": "ledc",
+            "channels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+            "pwm_pins": ["gpio0", "gpio1", "gpio2", "gpio3", "gpio4", "gpio5", "gpio6", "gpio7", "gpio8", "gpio9", "gpio10", "gpio11", "gpio12", "gpio13", "gpio14", "gpio15", "gpio16", "gpio17", "gpio18", "gpio19", "gpio21", "gpio22", "gpio23", "gpio25", "gpio26", "gpio27", "gpio32", "gpio33"]
+          }
+        ],
+        "adc": [
+          {
+            "instance": "adc1",
+            "channels": [0, 1, 2, 3, 4, 5, 6, 7],
+            "pins": ["gpio36", "gpio37", "gpio38", "gpio39", "gpio32", "gpio33", "gpio34", "gpio35"],
+            "resolution": 12
+          },
+          {
+            "instance": "adc2",
+            "channels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "pins": ["gpio0", "gpio2", "gpio4", "gpio12", "gpio13", "gpio14", "gpio15", "gpio25", "gpio26", "gpio27"],
+            "resolution": 12
+          }
+        ]
+      },
+      "power": {
+        "voltage_v": "3.3",
+        "current_ma_max": 240
+      }
+    },
+    "nrf52/nrf52832": {
+      "name": "nRF52832",
+      "platform": "nrf52",
+      "package": "QFN48",
+      "flash_kb": 512,
+      "ram_kb": 64,
+      "clock_mhz_max": 64,
+      "pinout": {
+        "gpio": {
+          "analog": ["p0.00", "p0.01", "p0.02", "p0.03", "p0.04", "p0.05", "p0.28", "p0.29", "p0.30", "p0.31"],
+          "digital": ["p0.00", "p0.01", "p0.02", "p0.03", "p0.04", "p0.05", "p0.06", "p0.07", "p0.08", "p0.09", "p0.10", "p0.11", "p0.12", "p0.13", "p0.14", "p0.15", "p0.16", "p0.17", "p0.18", "p0.19", "p0.20", "p0.21", "p0.22", "p0.23", "p0.24", "p0.25", "p0.26", "p0.27", "p0.28", "p0.29", "p0.30", "p0.31"]
+        },
+        "i2c": [
+          {
+            "instance": "twi0",
+            "scl_pins": ["p0.01", "p0.27"],
+            "sda_pins": ["p0.00", "p0.26"],
+            "max_frequency_hz": 400000
+          },
+          {
+            "instance": "twi1",
+            "scl_pins": ["p0.31"],
+            "sda_pins": ["p0.30"],
+            "max_frequency_hz": 400000
+          }
+        ],
+        "spi": [
+          {
+            "instance": "spi0",
+            "sck_pins": ["p0.11", "p0.25"],
+            "miso_pins": ["p0.13", "p0.24"],
+            "mosi_pins": ["p0.12", "p0.23"],
+            "cs_pins": ["p0.14", "p0.15", "p0.16", "p0.17"],
+            "max_frequency_hz": 8000000
+          },
+          {
+            "instance": "spi1",
+            "sck_pins": ["p0.29"],
+            "miso_pins": ["p0.28"],
+            "mosi_pins": ["p0.30"],
+            "cs_pins": ["p0.31"],
+            "max_frequency_hz": 8000000
+          }
+        ],
+        "uart": [
+          {
+            "instance": "uart0",
+            "tx_pins": ["p0.06", "p0.08"],
+            "rx_pins": ["p0.07", "p0.30"],
+            "max_baudrate": 1000000
+          }
+        ],
+        "timers": [
+          {
+            "instance": "pwm0",
+            "channels": [0, 1, 2, 3],
+            "pwm_pins": ["p0.16", "p0.17", "p0.18", "p0.19", "p0.20", "p0.21", "p0.22", "p0.23"]
+          },
+          {
+            "instance": "pwm1",
+            "channels": [0, 1, 2, 3],
+            "pwm_pins": ["p0.24", "p0.25", "p0.26", "p0.27", "p0.28", "p0.29"]
+          },
+          {
+            "instance": "pwm2",
+            "channels": [0, 1, 2, 3],
+            "pwm_pins": ["p0.00", "p0.01", "p0.02", "p0.03", "p0.04", "p0.05"]
+          }
+        ],
+        "adc": [
+          {
+            "instance": "saadc",
+            "channels": [0, 1, 2, 3, 4, 5, 6, 7],
+            "pins": ["p0.02", "p0.03", "p0.04", "p0.05", "p0.28", "p0.29", "p0.30", "p0.31"],
+            "resolution": 12
+          }
+        ]
+      },
+      "power": {
+        "voltage_v": "3.3",
+        "current_ma_max": 14
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# PDACode Code Generator Requirements
+
+# Template engine
+Jinja2==3.1.4
+
+# JSON Schema validation (optional)
+jsonschema==4.22.0
+
+# Development dependencies (optional)
+pytest==7.4.3
